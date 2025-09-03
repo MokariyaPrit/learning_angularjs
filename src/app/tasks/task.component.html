@@ -1,18 +1,25 @@
-<div class="">
-<div class="user-card" *ngIf="user">
-    <h3>User Profile</h3>
-    <p><strong>Name:</strong> {{user.name}}</p>
-    <p><strong>ID:</strong> {{user.id}}</p>
-    <p><strong>Age:</strong> {{user.age}} years old</p>
-    <p><strong>Email:</strong> {{user.email}}</p>
-    <p><strong>Role:</strong> {{user.role}}</p>
-    <p><strong>Location:</strong> {{user.location}}</p>
-    <button (click)="onSelectUser()">Select User</button>
-</div>
-<div class="">
-    
-</div>
-</div>
-<div *ngIf="!user" class="no-user">
-    <p>No user selected</p>
-</div>
+<section>
+    @if (user) {
+      <header class="mb-2">
+        <h3>Tasks for {{ user.name }}</h3>
+      </header>
+  
+      @if (tasks.length === 0) {
+        <p>No tasks assigned.</p>
+      } @else {
+        <ul>
+          @for (task of tasks; track task.id) {
+            <li>
+              <input type="checkbox" [checked]="task.done" disabled />
+              <span>{{ task.title }}</span>
+            </li>
+          }
+        </ul>
+      }
+    } @else {
+      <p>Please select a user to see tasks.</p>
+    }
+  </section>
+  
+  
+  

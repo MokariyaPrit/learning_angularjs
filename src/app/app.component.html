@@ -14,14 +14,13 @@
     }
   </ul>
   </div>
-  @if (selectedUserId) {    
+  @if (selectedUser) {    
     <div class="">
-           <app-task [user]="selectedUser"></app-task>
+           <app-tasks [user]="selectedUser"></app-tasks>
     </div>
-  }
-  @else {
-     <div class="">
-           <p>Plese select user to see detils </p>
+  } @else {
+    <div class="">
+      <p>Please select a user to see details</p>
     </div>
   }
   </div>
