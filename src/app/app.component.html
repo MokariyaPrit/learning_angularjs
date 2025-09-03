@@ -1,0 +1,28 @@
+<app-header />
+
+<main>
+    <div class="d-flex">
+    <div class="mt-50">
+  <ul id="users">
+    @for (user of users; track user.id) {
+        <li>
+      <app-user
+        [user]="user"
+        (select)="onUpdateUser($event)"
+      />
+    </li>
+    }
+  </ul>
+  </div>
+  @if (selectedUserId) {    
+    <div class="">
+           <app-task [user]="selectedUser"></app-task>
+    </div>
+  }
+  @else {
+     <div class="">
+           <p>Plese select user to see detils </p>
+    </div>
+  }
+  </div>
+</main>
